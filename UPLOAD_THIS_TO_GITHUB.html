@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Alwin Stuit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            padding: 4rem 0;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #111;
+        }
+
+        .title {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .main {
+            padding: 2rem 0;
+        }
+
+        .about {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .portfolio-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .portfolio-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #111;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            aspect-ratio: 3/2;
+            background-color: #fff;
+            max-height: 200px;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        .portfolio-item .title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-item .description {
+            font-size: 0.9rem;
+            color: #ccc;
+            line-height: 1.4;
+        }
+
+        .pdf-item {
+            background-color: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .pdf-item a {
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+        }
+
+        .pdf-preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            font-size: 3rem;
+            color: #dc3545;
+        }
+
+        .pdf-preview span {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .expanded {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        .expanded img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .footer {
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .no-images {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .name {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="name">Portfolio Alwin Stuit</h1>
+            <p class="title">Graphic Designer & CRO Specialist</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="about">
+                <p>A collection of some of my work during my time at Leads.io. Where I was responsible for creating branding books for all Leads owned websites, creating 20+ marketing images weekly, creating UI/UX design work with CRO team and much more.</p>
+            </section>
+
+            <section class="portfolio">
+                <div class="portfolio-sections">
+                    <!-- Infographics Section -->
+                    <div class="portfolio-section">
+                        <h2 class="section-title">Infographics</h2>
+                        <div class="portfolio-grid" id="infographics-grid">
+                            <div class="portfolio-item">
+                                <img src="images/infographics/Infographic 1.png" alt="Infographic 1" loading="lazy">
+                                <div class="overlay">
+                                    <h3 class="title">Infographic 1</h3>
+                                    <p class="description">Custom infographic design</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <img src="images/infographics/Infographic 2.png" alt="Infographic 2" loading="lazy">
+                                <div class="overlay">
+                                    <h3 class="title">Infographic 2</h3>
+                                    <p class="description">Custom infographic design</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <img src="images/infographics/Infographic 3.png" alt="Infographic 3" loading="lazy">
+                                <div class="overlay">
+                                    <h3 class="title">Infographic 3</h3>
+                                    <p class="description">Custom infographic design</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <img src="images/infographics/Infographic 4.png" alt="Infographic 4" loading="lazy">
+                                <div class="overlay">
+                                    <h3 class="title">Infographic 4</h3>
+                                    <p class="description">Custom infographic design</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <img src="images/infographics/Infographic 5.png" alt="Infographic 5" loading="lazy">
+                                <div class="overlay">
+                                    <h3 class="title">Infographic 5</h3>
+                                    <p class="description">Custom infographic design</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <img src="images/infographics/Infographic 6.png" alt="Infographic 6" loading="lazy">
+                                <div class="overlay">
+                                    <h3 class="title">Infographic 6</h3>
+                                    <p class="description">Custom infographic design</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <img src="images/infographics/Infographic 7.png" alt="Infographic 7" loading="lazy">
+                                <div class="overlay">
+                                    <h3 class="title">Infographic 7</h3>
+                                    <p class="description">Custom infographic design</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <img src="images/infographics/Infographic 8.png" alt="Infographic 8" loading="lazy">
+                                <div class="overlay">
+                                    <h3 class="title">Infographic 8</h3>
+                                    <p class="description">Custom infographic design</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <img src="images/infographics/Infographic 9.png" alt="Infographic 9" loading="lazy">
+                                <div class="overlay">
+                                    <h3 class="title">Infographic 9</h3>
+                                    <p class="description">Custom infographic design</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CRO Work Section -->
+                    <div class="portfolio-section">
+                        <h2 class="section-title">CRO UX/UI</h2>
+                        <p style="text-align: center; margin: 2rem 0; color: #666; font-size: 0.9rem;">
+                            <strong>Click here to see a couple of successful A/B tests:</strong><br>
+                            <a href="https://www.figma.com/design/zkRRgrqn2Ub6qV5CK2GQmY/Gevonden?node-id=0-1&p=f&t=9xoyoiyBTOcErmjY-0" target="_blank" rel="noopener noreferrer" style="color: #007bff; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid #007bff; border-radius: 4px; display: inline-block; margin: 0.5rem; transition: all 0.3s ease;">View Figma Design</a>
+                            <a href="https://drive.google.com/drive/folders/1d2sxgLCNE2_lujc-nXUejXicOsVaoWit" target="_blank" rel="noopener noreferrer" style="color: #007bff; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid #007bff; border-radius: 4px; display: inline-block; margin: 0.5rem; transition: all 0.3s ease;">View google drive</a>
+                        </p>
+                    </div>
+
+                    <!-- Email Design Section -->
+                    <div class="portfolio-section">
+                        <h2 class="section-title">Email Design</h2>
+                        <div class="portfolio-grid" id="email-grid">
+                            <div class="portfolio-item">
+                                <img src="images/email/Email 1.png" alt="Email Design 1" loading="lazy">
+                                <div class="overlay">
+                                    <h3 class="title">Email Design 1</h3>
+                                    <p class="description">Email newsletter template design</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <img src="images/email/Email 2.png" alt="Email Design 2" loading="lazy">
+                                <div class="overlay">
+                                    <h3 class="title">Email Design 2</h3>
+                                    <p class="description">Email marketing campaign design</p>
+                                </div>
+                            </div>
+                            <div class="portfolio-item">
+                                <img src="images/email/Email 3.png" alt="Email Design 3" loading="lazy">
+                                <div class="overlay">
+                                    <h3 class="title">Email Design 3</h3>
+                                    <p class="description">Email promotional design</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Style guides Section -->
+                    <div class="portfolio-section">
+                        <h2 class="section-title">Style guides</h2>
+                        <p style="text-align: center; margin: 2rem 0; color: #666; font-size: 0.9rem;">
+                            <strong>Click here to see 3 of the style guides I made.</strong><br>
+                            <a href="https://drive.google.com/drive/folders/14yT2lmqjEJp03MU10VcVCRgpdSlGMhkR" target="_blank" rel="noopener noreferrer" style="color: #007bff; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid #007bff; border-radius: 4px; display: inline-block; margin: 0.5rem; transition: all 0.3s ease;">Style guides</a>
+                        </p>
+                    </div>
+
+                    <!-- Case study Section -->
+                    <div class="portfolio-section">
+                        <h2 class="section-title">Case study</h2>
+                        <p style="text-align: center; margin: 2rem 0; color: #666; font-size: 0.9rem;">
+                            <strong>Click here to see my case study:</strong><br>
+                            <a href="https://www.figma.com/design/NO4uVc3t1zCX5OC9IlhOTm/Case-marveltest?t=RJivkFPJpVY66ymk-0" target="_blank" rel="noopener noreferrer" style="color: #007bff; text-decoration: none; padding: 0.5rem 1rem; border: 1px solid #007bff; border-radius: 4px; display: inline-block; margin: 0.5rem; transition: all 0.3s ease;">Case study</a>
+                        </p>
+                    </div>
+                                    </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Alwin Stuit. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Portfolio functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            const expandedView = document.createElement('div');
+            expandedView.className = 'expanded';
+            expandedView.style.display = 'none';
+            document.body.appendChild(expandedView);
+
+            portfolioItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Check if it's a PDF item
+                    const pdfLink = item.querySelector('a[href$=".pdf"]');
+                    if (pdfLink) {
+                        // Let the PDF link open normally
+                        return;
+                    }
+
+                    // Check if it's the CRO section with link
+                    const croLink = item.querySelector('a[href*="drive.google.com"]');
+                    if (croLink) {
+                        // Let the CRO link open normally
+                        return;
+                    }
+
+                    // Handle image expansion
+                    const img = item.querySelector('img');
+                    if (img) {
+                        const expandedImg = document.createElement('img');
+                        expandedImg.src = img.src;
+                        expandedImg.alt = img.alt;
+                        
+                        expandedView.innerHTML = '';
+                        expandedView.appendChild(expandedImg);
+                        expandedView.style.display = 'flex';
+                    }
+                });
+            });
+
+            // Close expanded view
+            expandedView.addEventListener('click', function() {
+                expandedView.style.display = 'none';
+            });
+
+            // Close on Escape key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    expandedView.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+</main>
+<footer class="footer">
+        <div class="container">
+            <p style="max-width: 600px; margin: 0 auto; text-align: center; font-size: 0.8rem; color: #999; line-height: 1.4;">Disclaimer: due to the financial struggles at Leads.io and the whole organic team being let go, my departure was very sudden. This collection of my work is made by files found by my old manager, and is missing a lot of my biggest projects.</p>
+        </div>
+    </footer>
+</body>
+</html>
